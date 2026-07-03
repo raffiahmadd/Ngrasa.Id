@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGRASA.ID — Platform Resiliensi & Bimbingan Konseling Berbasis Budaya Jawa</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons FontAwesome & Google Material Symbols -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    
+    <!-- Chart.js Production CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+    <!-- 1. PREMIUM SPLASH SCREEN WITH GEOMETRIC JAVANESE MOTIF -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-bg-overlay"></div>
+        <div class="splash-container">
+            <div class="gunungan-wrapper">
+                <svg class="gunungan-svg" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                    <path class="gunungan-outline" d="M50,5 L92,95 C94,100 90,105 85,105 L15,105 C10,105 6,100 8,95 Z" fill="none" stroke="#996515" stroke-width="1.5"/>
+                    <path class="gunungan-inner" d="M50,15 L83,95 L17,95 Z" fill="rgba(62, 39, 35, 0.08)" stroke="#996515" stroke-width="0.5" stroke-dasharray="2,2"/>
+                    <line x1="50" y1="15" x2="50" y2="95" stroke="#996515" stroke-width="1" />
+                    <circle cx="50" cy="55" r="12" fill="none" stroke="#996515" stroke-width="1"/>
+                </svg>
+            </div>
+            <h1 class="splash-title">NGRASA<span>.ID</span></h1>
+            <p class="splash-tagline">Mengenali Diri, Menguatkan Hati, Bertumbuh Menjadi Tangguh</p>
+            <div class="splash-loader-bar"><div class="splash-loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- 2. TOAST NOTIFICATION SYSTEM -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- 3. REWORKED TWO-COLUMN LOGIN & REGISTRATION PAGE -->
+    <div id="auth-page" class="auth-page active">
+        <div class="auth-wrapper">
+            <!-- Left Side: Visual Narrative & Philosophy -->
+            <div class="auth-visual-side">
+                <div class="auth-visual-overlay"></div>
+                <div class="auth-visual-pattern"></div>
+                <div class="auth-visual-content">
+                    <div class="auth-badge-promo">Inovasi Layanan BK Digital Nasional</div>
+                    <h2 class="serif">Transforming Awareness <br>into Action.</h2>
+                    <p class="auth-philosophy-text">
+                        Mengintegrasikan keluhuran budi <em>Serat Kalatidha</em> dan pilar psikologi resiliensi Edith Grotberg untuk menuntun generasi muda melintasi tantangan zaman dengan jiwa yang teguh, eling, lan waspada.
+                    </p>
+                    <div class="auth-visual-footer">
+                        <div class="framework-tag"><span>I Am</span> Kesadaran</div>
+                        <div class="framework-tag"><span>I Have</span> Dukungan</div>
+                        <div class="framework-tag"><span>I Can</span> Tindakan</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side: Clean Form Interface -->
+            <div class="auth-form-side">
+                <div class="auth-card glass-card">
+                    <div class="auth-card-header">
+                        <div class="app-logo">
+                            <span class="material-symbols-outlined logo-icon">spa</span>
+                            <span class="logo-text serif">NGRASA.ID</span>
+                        </div>
+                        <h3>Sugeng Rawuh</h3>
+                        <p class="auth-subtitle">Silakan masukkan nama panggilan Anda untuk memulai atau melanjutkan perjalanan refleksi.</p>
+                    </div>
+
+                    <form id="auth-form" novalidate>
+                        <div class="form-group">
+                            <label for="auth-username">Nama Panggilan</label>
+                            <div class="input-wrapper">
+                                <span class="material-symbols-outlined input-icon">person</span>
+                                <input type="text" id="auth-username" placeholder="Masukkan nama panggilan..." required autocomplete="off">
+                                <span class="valid-indicator"><i class="fa-solid fa-circle-check"></i></span>
+                            </div>
+                            <small class="form-feedback" id="username-feedback"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="auth-password">Kata Sandi</label>
+                            <div class="input-wrapper">
+                                <span class="material-symbols-outlined input-icon">lock</span>
+                                <input type="password" id="auth-password" placeholder="Masukkan kata sandi..." required>
+                                <button type="button" id="toggle-password" class="toggle-password-btn" aria-label="Tampilkan sandi">
+                                    <span class="material-symbols-outlined">visibility</span>
+                                </button>
+                            </div>
+                            <small class="form-feedback" id="password-feedback"></small>
+                        </div>
+
+                        <div class="form-actions-row">
+                            <label class="remember-me-container">
+                                <input type="checkbox" id="remember-me" checked>
+                                <span class="custom-checkbox"></span>
+                                <span class="checkbox-label">Ingat perangkat ini</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" id="btn-auth-submit" class="btn btn-primary btn-block">
+                            <span class="btn-text">Mulai Langkah Pertama</span>
+                            <span class="material-symbols-outlined btn-arrow">arrow_right_alt</span>
+                            <div class="btn-spinner hidden"></div>
+                        </button>
+                    </form>
+
+                    <div class="auth-card-footer">
+                        <p><i class="fa-solid fa-circle-info"></i> Sistem otomatis mendeteksi pendaftaran jika nama belum pernah digunakan sebelumnya.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. PREMIUM COMPREHENSIVE DASHBOARD SUITE -->
+    <div id="dashboard-suite" class="dashboard-suite hidden">
+        
+        <!-- Collapsible Premium Sidebar Layout -->
+        <aside id="app-sidebar" class="app-sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <span class="material-symbols-outlined brand-logo-icon">spa</span>
+                    <h2 class="serif brand-title">NGRASA<span>.ID</span></h2>
+                </div>
+                <button id="sidebar-collapse-toggle" class="sidebar-toggle-btn" aria-label="Perkecil menu">
+                    <span class="material-symbols-outlined">menu_open</span>
+                </button>
+            </div>
+
+            <div class="sidebar-user-widget">
+                <div class="avatar-container">
+                    <div class="avatar-badge"><i class="fa-solid fa-crown"></i></div>
+                    <div id="sidebar-avatar-placeholder" class="avatar-text">RA</div>
+                </div>
+                <div class="user-meta-info">
+                    <h4 id="sidebar-user-fullname" class="user-name-text">Pengguna</h4>
+                    <p class="user-role-text">Siswa SMP / Anggota</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-navigation">
+                <div class="menu-group-label">Utama</div>
+                <button class="nav-item active" data-view="view-home">
+                    <span class="material-symbols-outlined nav-icon">dashboard</span>
+                    <span class="nav-label">Beranda Utama</span>
+                    <span class="active-indicator"></span>
+                </button>
+
+                <div class="menu-group-label">Alur Pertumbuhan</div>
+                <button class="nav-item" data-view="view-ngrasa-ati">
+                    <span class="material-symbols-outlined nav-icon">favorite</span>
+                    <span class="nav-label">NGRASA ATI</span>
+                    <span class="active-indicator"></span>
+                </button>
+                <button class="nav-item" data-view="view-wulang-kalatidha">
+                    <span class="material-symbols-outlined nav-icon">auto_stories</span>
+                    <span class="nav-label">WULANG KALATIDHA</span>
+                    <span class="active-indicator"></span>
+                </button>
+                <button class="nav-item" data-view="view-aksiku">
+                    <span class="material-symbols-outlined nav-icon">ads_click</span>
+                    <span class="nav-label">AKSIKU</span>
+                    <span class="active-indicator"></span>
+                </button>
+                <button class="nav-item" data-view="view-sandaran">
+                    <span class="material-symbols-outlined nav-icon">forum</span>
+                    <span class="nav-label">SANDARAN</span>
+                    <span class="active-indicator"></span>
+                </button>
+
+                <div class="menu-group-label">Metrik Resiliensi</div>
+                <button class="nav-item" data-view="view-tangguhku">
+                    <span class="material-symbols-outlined nav-icon">analytics</span>
+                    <span class="nav-label">TANGGUHKU</span>
+                    <span class="active-indicator"></span>
+                </button>
+                <button class="nav-item" data-view="view-profil">
+                    <span class="material-symbols-outlined nav-icon">account_circle</span>
+                    <span class="nav-label">Profil & Data</span>
+                    <span class="active-indicator"></span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom-actions">
+                <button id="theme-toggle-btn" class="sidebar-action-btn" title="Ganti Tema">
+                    <span class="material-symbols-outlined">dark_mode</span>
+                    <span class="action-label">Mode Gelap</span>
+                </button>
+                <button id="logout-btn" class="sidebar-logout-btn">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="action-label">Keluar Sistem</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Core Application Space -->
+        <main class="app-main-content">
+            <!-- Premium Header Layout -->
+            <header class="app-top-header">
+                <div class="header-left-pane">
+                    <nav class="breadcrumb-container" aria-label="Breadcrumb">
+                        <ol class="breadcrumb-list">
+                            <li class="breadcrumb-item">Aplikasi</li>
+                            <li class="breadcrumb-item active" id="breadcrumb-current">Beranda Utama</li>
+                        </ol>
+                    </nav>
+                    <h2 class="serif section-main-title" id="header-greeting-text">Selamat Datang</h2>
+                </div>
+                
+                <div class="header-right-pane">
+                    <div class="header-widget date-widget">
+                        <span class="material-symbols-outlined">calendar_today</span>
+                        <div class="widget-details">
+                            <span class="widget-subtitle">Hari Ini</span>
+                            <span id="header-date-string" class="widget-value">Jumat, 3 Juli 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="header-widget progress-widget-header">
+                        <span class="material-symbols-outlined">network_check</span>
+                        <div class="widget-details">
+                            <span class="widget-subtitle">Skor Resiliensi</span>
+                            <span id="header-resilience-badge" class="score-pill">0 / 100</span>
+                        </div>
+                    </div>
+
+                    <div class="header-notification-center">
+                        <button class="notification-trigger" aria-label="Notifikasi">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <span class="notification-badge-dot"></span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Section Master Container -->
+            <div class="app-view-viewport">
+                
+                <!-- SECTION: HOME -->
+                <section id="view-home" class="view-section active">
+                    <div class="hero-premium-banner">
+                        <div class="hero-banner-pattern"></div>
+                        <div class="hero-banner-inner">
+                            <div class="hero-tag">Transforming Awareness into Action</div>
+                            <h1 class="serif">NGRASA.ID</h1>
+                            <p class="hero-subtext">Mengenali Diri, Menguatkan Hati, Bertumbuh Menjadi Tangguh.</p>
+                            <p class="hero-desc-long">
+                                Sebuah wadah eksplorasi diri interaktif yang mengawal proses transformasi psikologis secara terukur. Temukan kekuatan karakter internal Anda, perkuat jaringan dukungan sosial di sekitar Anda, dan asah kecakapan aksi nyata demi ketahanan mental yang kokoh.
+                            </p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary start-journey-btn" data-target="view-ngrasa-ati">
+                                    <span>Mulai Refleksi Sekarang</span>
+                                    <span class="material-symbols-outlined">bolt</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Flow Diagram Card -->
+                    <div class="glass-card flow-diagram-card mt-4">
+                        <div class="card-header-clean">
+                            <span class="material-symbols-outlined card-header-icon">account_tree</span>
+                            <div>
+                                <h3 class="serif">Arsitektur Alur Pembentukan Ketangguhan Diri</h3>
+                                <p class="card-subtitle-clean">Bagaimana kesadaran Anda diubah secara bertahap menjadi tindakan protektif resiliensi nyata.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-diagram-wrapper">
+                            <div class="flow-step-node done">
+                                <div class="node-icon-circle"><span class="material-symbols-outlined">favorite</span></div>
+                                <div class="node-info">
+                                    <h5>NGRASA ATI</h5>
+                                    <p>Awareness</p>
+                                </div>
+                            </div>
+                            <div class="flow-connector-line"><div class="line-progress" style="width: 100%;"></div></div>
+                            <div class="flow-step-node active">
+                                <div class="node-icon-circle"><span class="material-symbols-outlined">auto_stories</span></div>
+                                <div class="node-info">
+                                    <h5>WULANG KALATIDHA</h5>
+                                    <p>Reflection</p>
+                                </div>
+                            </div>
+                            <div class="flow-connector-line"><div class="line-progress" style="width: 40%;"></div></div>
+                            <div class="flow-step-node">
+                                <div class="node-icon-circle"><span class="material-symbols-outlined">ads_click</span></div>
+                                <div class="node-info">
+                                    <h5>AKSIKU</h5>
+                                    <p>Action</p>
+                                </div>
+                            </div>
+                            <div class="flow-connector-line"><div class="line-progress" style="width: 0%;"></div></div>
+                            <div class="flow-step-node">
+                                <div class="node-icon-circle"><span class="material-symbols-outlined">forum</span></div>
+                                <div class="node-info">
+                                    <h5>SANDARAN</h5>
+                                    <p>Support</p>
+                                </div>
+                            </div>
+                            <div class="flow-connector-line"><div class="line-progress" style="width: 0%;"></div></div>
+                            <div class="flow-step-node final-node">
+                                <div class="node-icon-circle"><span class="material-symbols-outlined">analytics</span></div>
+                                <div class="node-info">
+                                    <h5>TANGGUHKU</h5>
+                                    <p>Resilience</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Quote Card Carousel Block -->
+                    <div class="glass-card quote-premium-card mt-4">
+                        <div class="quote-decorative-icon">“</div>
+                        <div class="quote-content-block">
+                            <p id="dynamic-motivation-quote" class="serif text-quote-main">"Eling lan waspada, sabar iku ingaran mustikaning laku."</p>
+                            <span class="quote-author">— Serat Kalatidha, Raden Ngabehi Ranggawarsita</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: NGRASA ATI (AWARENESS) -->
+                <section id="view-ngrasa-ati" class="view-section hidden">
+                    <div class="view-header-description">
+                        <h3 class="serif section-inner-title">NGRASA ATI</h3>
+                        <p class="section-inner-subtitle">Gerbang awal pengembangan ketangguhan emosional (Awareness). Mari sejenak menyadari kondisi batiniah Anda hari ini dengan penuh kejujuran (Eling lan Waspada).</p>
+                    </div>
+
+                    <div class="dashboard-split-layout">
+                        <!-- Left Block: Mood and Narrative Journal -->
+                        <div class="layout-main-panel">
+                            <div class="glass-card premium-input-card">
+                                <h4 class="serif block-title"><i class="fa-solid fa-face-smile icon-prefix"></i> Hari ini, bagaimana keadaanmu?</h4>
+                                <p class="block-subtitle">Pilih salah satu kondisi emosional yang paling mewakili detak batin Anda saat ini untuk membangun pondasi komponen <strong>I Am</strong>.</p>
+                                
+                                <div class="mood-selector-matrix">
+                                    <button class="mood-item" data-mood="😊">
+                                        <span class="mood-emoji">😊</span>
+                                        <span class="mood-label">Senang / Tenang</span>
+                                    </button>
+                                    <button class="mood-item" data-mood="😐">
+                                        <span class="mood-emoji">😐</span>
+                                        <span class="mood-label">Biasa Saja</span>
+                                    </button>
+                                    <button class="mood-item" data-mood="😔">
+                                        <span class="mood-emoji">😔</span>
+                                        <span class="mood-label">Sedih / Lesu</span>
+                                    </button>
+                                    <button class="mood-item" data-mood="😡">
+                                        <span class="mood-emoji">😡</span>
+                                        <span class="mood-label">Marah / Jengkel</span>
+                                    </button>
+                                    <button class="mood-item" data-mood="😰">
+                                        <span class="mood-emoji">😰</span>
+                                        <span class="mood-label">Cemas / Takut</span>
+                                    </button>
+                                    <button class="mood-item" data-mood="😴">
+                                        <span class="mood-emoji">😴</span>
+                                        <span class="mood-label">Lelah / Jenuh</span>
+                                    </button>
+                                </div>
+
+                                <div class="form-group mt-4">
+                                    <label for="journal-textarea" class="label-premium">Jurnal Refleksi Mandiri</label>
+                                    <p class="input-desc-helper">Tuliskan apa saja faktor pemicu emosi tersebut, apa yang sedang Anda khawatirkan, atau apa hal bermakna yang Anda syukuri hari ini.</p>
+                                    <textarea id="journal-textarea" class="textarea-premium" rows="5" placeholder="Ceritakan di sini... Ruang ini sepenuhnya aman dan rahasia untuk pertumbuhan Anda."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Block: Quantitative Self Assessment -->
+                        <div class="layout-side-panel">
+                            <div class="glass-card premium-input-card h-full">
+                                <h4 class="serif block-title"><i class="fa-solid fa-list-check icon-prefix"></i> Self-Assessment Resiliensi</h4>
+                                <p class="block-subtitle">Evaluasi kilat indikator psikologis harian Anda. Geser slider sesuai tingkat kebenaran pernyataan (1: Sangat Tidak Setuju, 5: Sangat Setuju).</p>
+                                
+                                <div class="assessment-container-list">
+                                    <!-- Dynamic Render or Hardcoded for strict accessibility control -->
+                                    <div class="assessment-slider-item">
+                                        <div class="slider-header-info">
+                                            <span class="question-text">1. Saya memahami kelebihan dan menerima kekurangan diri saya.</span>
+                                            <span class="badge-framework iam">I AM</span>
+                                        </div>
+                                        <div class="slider-control-row">
+                                            <input type="range" class="premium-range-slider font-slider" min="1" max="5" value="3" id="assess-q1">
+                                            <span class="slider-live-value" id="val-q1">3</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="assessment-slider-item">
+                                        <div class="slider-header-info">
+                                            <span class="question-text">2. Saya mampu mengendalikan amarah ketika rencana saya gagal.</span>
+                                            <span class="badge-framework iam">I AM</span>
+                                        </div>
+                                        <div class="slider-control-row">
+                                            <input type="range" class="premium-range-slider font-slider" min="1" max="5" value="3" id="assess-q2">
+                                            <span class="slider-live-value" id="val-q2">3</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="assessment-slider-item">
+                                        <div class="slider-header-info">
+                                            <span class="question-text">3. Saya memiliki keluarga atau guru yang tulus mendukung saya.</span>
+                                            <span class="badge-framework ihave">I HAVE</span>
+                                        </div>
+                                        <div class="slider-control-row">
+                                            <input type="range" class="premium-range-slider font-slider" min="1" max="5" value="3" id="assess-q3">
+                                            <span class="slider-live-value" id="val-q3">3</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="assessment-slider-item">
+                                        <div class="slider-header-info">
+                                            <span class="question-text">4. Saya tahu ke mana harus mencari bantuan saat ada masalah besar.</span>
+                                            <span class="badge-framework ihave">I HAVE</span>
+                                        </div>
+                                        <div class="slider-control-row">
+                                            <input type="range" class="premium-range-slider font-slider" min="1" max="5" value="3" id="assess-q4">
+                                            <span class="slider-live-value" id="val-q4">3</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="assessment-slider-item">
+                                        <div class="slider-header-info">
+                                            <span class="question-text">5. Saya mampu menemukan cara kreatif menyelesaikan hambatan belajar.</span>
+                                            <span class="badge-framework ican">I CAN</span>
+                                        </div>
+                                        <div class="slider-control-row">
+                                            <input type="range" class="premium-range-slider font-slider" min="1" max="5" value="3" id="assess-q5">
+                                            <span class="slider-live-value" id="val-q5">3</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button id="btn-save-ngrasa-ati" class="btn btn-primary btn-block mt-4">
+                                    <span class="material-symbols-outlined">save</span>
+                                    <span>Simpan Hasil Refleksi & Perbarui Skor</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: WULANG KALATIDHA (REFLECTION) -->
+                <section id="view-wulang-kalatidha" class="view-section hidden">
+                    <div class="view-header-description">
+                        <h3 class="serif section-inner-title">WULANG KALATIDHA</h3>
+                        <p class="section-inner-subtitle">Pusat kebajikan filosofis Jawa. Internalitaskan esensi Serat Kalatidha untuk membangun ketenangan jiwa internal (I Am) di era disrupsi digital saat ini.</p>
+                    </div>
+
+                    <div class="materi-grid-container">
+                        <!-- Card 1: ELING -->
+                        <div class="glass-card materi-card-premium" id="materi-card-eling">
+                            <div class="materi-card-top decoration-eling">
+                                <span class="material-symbols-outlined card-materi-icon">visibility</span>
+                                <div class="materi-status-badge is-completed" id="badge-m1">Belum Selesai</div>
+                            </div>
+                            <div class="materi-card-body">
+                                <span class="materi-category-label">Nilai Filosofis Pertama</span>
+                                <h4 class="serif materi-title">Eling lan Waspada di Zaman Disrupsi</h4>
+                                <p class="materi-quote-jawa">"Amenangi jaman edan, ewuh aya ing pambudi..."</p>
+                                <p class="materi-text-desc">
+                                    Naskah ini mengajarkan bahwa di tengah ketidakpastian dunia modern, pondasi utama kekuatan mental terletak pada kemampuan untuk senantiasa sadar akan nilai kebenaran (eling) serta jeli memfilter pengaruh luar (waspada).
+                                </p>
+                                
+                                <div class="materi-interactive-zone mt-3">
+                                    <div class="reflection-check-box-wrapper">
+                                        <label class="remember-me-container">
+                                            <input type="checkbox" class="materi-completion-checkbox" data-materi-id="m1">
+                                            <span class="custom-checkbox"></span>
+                                            <span class="checkbox-label text-bold-contrast">Saya memahami makna nilai Eling ini</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: SABAR -->
+                        <div class="glass-card materi-card-premium" id="materi-card-sabar">
+                            <div class="materi-card-top decoration-sabar">
+                                <span class="material-symbols-outlined card-materi-icon">favorite_border</span>
+                                <div class="materi-status-badge" id="badge-m2">Belum Selesai</div>
+                            </div>
+                            <div class="materi-card-body">
+                                <span class="materi-category-label">Nilai Filosofis Kedua</span>
+                                <h4 class="serif materi-title">Sabar Narima: Regulasi Emosi Unggul</h4>
+                                <p class="materi-quote-jawa">"Sabar iku ingaran mustikaning laku, bener lan pener..."</p>
+                                <p class="materi-text-desc">
+                                    Sabar dalam filosofi Jawa bukanlah sikap pasrah yang pasif, melainkan sebuah bentuk regulasi emosi tingkat tinggi yang aktif, menjaga kejernihan akal sehat untuk mengambil keputusan strategis terbaik tanpa destruksi diri.
+                                </p>
+                                
+                                <div class="materi-interactive-zone mt-3">
+                                    <div class="reflection-check-box-wrapper">
+                                        <label class="remember-me-container">
+                                            <input type="checkbox" class="materi-completion-checkbox" data-materi-id="m2">
+                                            <span class="custom-checkbox"></span>
+                                            <span class="checkbox-label text-bold-contrast">Saya bersedia melatih sikap Sabar</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: TEPA SELIRA -->
+                        <div class="glass-card materi-card-premium" id="materi-card-tepa">
+                            <div class="materi-card-top decoration-tepa">
+                                <span class="material-symbols-outlined card-materi-icon">groups</span>
+                                <div class="materi-status-badge" id="badge-m3">Belum Selesai</div>
+                            </div>
+                            <div class="materi-card-body">
+                                <span class="materi-category-label">Nilai Filosofis Ketiga</span>
+                                <h4 class="serif materi-title">Tepa Selira & Kebajikan Sosial</h4>
+                                <p class="materi-quote-jawa">"Mulat sarira angrasa wani, tenggang rasa sapadha-padha..."</p>
+                                <p class="materi-text-desc">
+                                    Prinsip empati mendalam (Tepa Selira) memperkuat relasi interdisipliner sosial siswa (I Have). Menghargai perasaan orang lain di sekitar kita melahirkan ekosistem sosial pendukung yang harmonis, suportif, dan kokoh.
+                                </p>
+                                
+                                <div class="materi-interactive-zone mt-3">
+                                    <div class="reflection-check-box-wrapper">
+                                        <label class="remember-me-container">
+                                            <input type="checkbox" class="materi-completion-checkbox" data-materi-id="m3">
+                                            <span class="custom-checkbox"></span>
+                                            <span class="checkbox-label text-bold-contrast">Saya mengerti pentingnya empati sosial</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: OPTIMISME -->
+                        <div class="glass-card materi-card-premium" id="materi-card-optimis">
+                            <div class="materi-card-top decoration-optimis">
+                                <span class="material-symbols-outlined card-materi-icon">trending_up</span>
+                                <div class="materi-status-badge" id="badge-m4">Belum Selesai</div>
+                            </div>
+                            <div class="materi-card-body">
+                                <span class="materi-category-label">Nilai Filosofis Keempat</span>
+                                <h4 class="serif materi-title">Optimisme Luwes di Tengah Krisis</h4>
+                                <p class="materi-quote-jawa">"Dilalah karsa Allah, sak begja-begjane kang lali..."</p>
+                                <p class="materi-text-desc">
+                                    Meyakini adanya skenario terbaik dari Tuhan melatih ketahanan kognitif masa depan siswa (I Can). Fokus pada apa yang bisa dikendalikan saat ini secara tekun melahirkan sikap pantang menyerah di situasi tersulit.
+                                </p>
+                                
+                                <div class="materi-interactive-zone mt-3">
+                                    <div class="reflection-check-box-wrapper">
+                                        <label class="remember-me-container">
+                                            <input type="checkbox" class="materi-completion-checkbox" data-materi-id="m4">
+                                            <span class="custom-checkbox"></span>
+                                            <span class="checkbox-label text-bold-contrast">Saya akan menjaga cara pandang optimis</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: AKSIKU (ACTION) -->
+                <section id="view-aksiku" class="view-section hidden">
+                    <div class="view-header-description">
+                        <h3 class="serif section-inner-title">AKSIKU</h3>
+                        <p class="section-inner-subtitle">Mengubah refleksi teoritis menjadi manifestasi tindakan nyata (I Can). Selesaikan berbagai tantangan di bawah ini untuk memperkokoh kecakapan adaptif harian Anda.</p>
+                    </div>
+
+                    <!-- Filter Control Tab Row -->
+                    <div class="challenge-filter-bar mb-3">
+                        <button class="filter-tab-btn active" data-filter="all">Semua Misi</button>
+                        <button class="filter-tab-btn" data-filter="iAm">Karakter Mandiri (I Am)</button>
+                        <button class="filter-tab-btn" data-filter="iHave">Hubungan Sosial (I Have)</button>
+                        <button class="filter-tab-btn" data-filter="iCan">Kecakapan Masalah (I Can)</button>
+                    </div>
+
+                    <!-- Dynamic Render Target For Challenges -->
+                    <div class="challenge-board-grid" id="challenge-board-target">
+                        <!-- Populated completely and natively by JS -->
+                    </div>
+                </section>
+
+                <!-- SECTION: SANDARAN (SUPPORT) -->
+                <section id="view-sandaran" class="view-section hidden">
+                    <div class="view-header-description">
+                        <h3 class="serif section-inner-title">SANDARAN</h3>
+                        <p class="section-inner-subtitle">Mengaktivasi jaringan protektif eksternal (I Have). Anda tidak berjuang sendirian; mari bersandar pada ruang dukungan yang aman, suportif, dan terpercaya.</p>
+                    </div>
+
+                    <!-- GATEWAY PANEL: BEFORE JOINING DISCUSSIONS -->
+                    <div id="sandaran-gateway-panel" class="glass-card gateway-premium-card text-center">
+                        <div class="gateway-icon-ambient">
+                            <span class="material-symbols-outlined gate-icon-svg">diversity_3</span>
+                        </div>
+                        <h3 class="serif">Aktivasi Ruang Dukungan Sosial</h3>
+                        <p class="gateway-text-desc">
+                            Untuk menjaga iklim kenyamanan, privasi, serta kode etik bimbingan bersama Guru BK dan rekan sebaya, silakan klik tombol di bawah untuk mengonfirmasi keikutsertaan Anda secara aktif dalam ekosistem dukungan kami.
+                        </p>
+                        <button id="btn-activate-sandaran" class="btn btn-primary">
+                            <span class="material-symbols-outlined">key</span>
+                            <span>Gabung ke Ruang Dukungan Resmi</span>
+                        </button>
+                    </div>
+
+                    <!-- CORE INTEGRATED CHAT INTERFACE PANEL -->
+                    <div id="sandaran-core-chat-panel" class="glass-card chat-master-suite hidden">
+                        <div class="chat-suite-sidebar">
+                            <div class="sidebar-chat-header">
+                                <h5>Kategori Saluran</h5>
+                            </div>
+                            <div class="chat-channel-list">
+                                <button class="channel-item-link active" data-channel="bk-konseling">
+                                    <span class="material-symbols-outlined chan-icon">shield_person</span>
+                                    <div class="chan-meta">
+                                        <span class="chan-name">Layanan Guru BK</span>
+                                        <span class="chan-status">Pendampingan Intensif</span>
+                                    </div>
+                                </button>
+                                <button class="channel-item-link" data-channel="teman-sebaya">
+                                    <span class="material-symbols-outlined chan-icon">group</span>
+                                    <div class="chan-meta">
+                                        <span class="chan-name">Forum Teman Sebaya</span>
+                                        <span class="chan-status">Diskusi Terbuka</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="chat-suite-main-space">
+                            <div class="chat-space-header">
+                                <div class="active-channel-info-row">
+                                    <span class="material-symbols-outlined active-chan-badge">chat_bubble</span>
+                                    <div>
+                                        <h4 id="active-channel-title-text" class="serif">Layanan Guru BK</h4>
+                                        <p id="active-channel-desc-text" class="active-channel-sub">Konsultasi interaktif personal berlandaskan asas kerahasiaan konseling.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chat Messages Display Zone -->
+                            <div class="chat-messages-scroll-viewport" id="chat-messages-viewport">
+                                <!-- Populated dynamically by script.js -->
+                            </div>
+
+                            <!-- Chat Form Input Section -->
+                            <div class="chat-input-control-container">
+                                <form id="chat-submit-form" class="chat-form-element">
+                                    <input type="text" id="chat-message-input-field" class="chat-input-field" placeholder="Ketik pesan refleksi atau pertanyaan dukungan Anda di sini..." autocomplete="off" required>
+                                    <button type="submit" class="chat-send-btn-primary" aria-label="Kirim Pesan">
+                                        <span class="material-symbols-outlined">send</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: TANGGUHKU (ANALYTICS) -->
+                <section id="view-tangguhku" class="view-section hidden">
+                    <div class="view-header-description">
+                        <h3 class="serif section-inner-title">TANGGUHKU</h3>
+                        <p class="section-inner-subtitle">Dashboard Transformasi Kuantitatif. Semua akumulasi aktivitas refleksi, pembelajaran, dan aksi protektif Anda dipetakan secara real-time ke dalam matriks resiliensi ilmiah.</p>
+                    </div>
+
+                    <div class="analytics-dashboard-grid">
+                        <!-- Left Summary Matrix Card -->
+                        <div class="glass-card score-summary-premium-card text-center">
+                            <h4 class="serif block-title-centered">Indeks Resiliensi Total</h4>
+                            <div class="master-score-container-radial">
+                                <div class="radial-score-inner">
+                                    <h1 id="analytics-total-score-display">0</h1>
+                                    <span>Skor Skala 100</span>
+                                </div>
+                            </div>
+                            <div class="category-badge-wrapper mt-3">
+                                <span id="analytics-category-badge" class="badge-resilience-status category-perlu">Menghitung Progres...</span>
+                            </div>
+                            <p id="analytics-recommendation-text" class="score-interpretation-narrative mt-4">
+                                Silakan lengkapi Mood Tracker, isi kuesioner penilaian diri pada menu NGRASA ATI, serta selesaikan tantangan tindakan nyata untuk memetakan kategori ketangguhan emosional Anda secara akurat.
+                            </p>
+                        </div>
+
+                        <!-- Right Pillars Profile Chart Card -->
+                        <div class="glass-card chart-container-premium-card">
+                            <h4 class="serif block-title"><span class="material-symbols-outlined text-middle-icon">radar</span> Keseimbangan Pilar Grotberg</h4>
+                            <p class="block-subtitle">Visualisasi distribusi kekuatan karakter internal Anda (I Am), ketersediaan dukungan sosial (I Have), dan kecakapan solusi masalah (I Can).</p>
+                            <div class="chart-canvas-wrapper-radar">
+                                <canvas id="radarChartMaster"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Bottom History Trend Line Card -->
+                        <div class="glass-card chart-container-premium-card col-span-full">
+                            <h4 class="serif block-title"><span class="material-symbols-outlined text-middle-icon">timeline</span> Tren Perkembangan Ketangguhan Batin</h4>
+                            <p class="block-subtitle">Grafik linear yang merekam dinamika fluktuasi skor resiliensi kumulative Anda seiring berjalannya intensitas aktivitas refleksi harian.</p>
+                            <div class="chart-canvas-wrapper-line">
+                                <canvas id="lineChartMaster"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: PROFIL & DATA OPERATIONS -->
+                <section id="view-profil" class="view-section hidden">
+                    <div class="view-header-description">
+                        <h3 class="serif section-inner-title">PROFIL & MANAJEMEN DATA</h3>
+                        <p class="section-inner-subtitle">Kelola profil digital serta integritas data local storage Anda secara mandiri dengan transparansi penuh tanpa ketergantungan server luar.</p>
+                    </div>
+
+                    <div class="profile-layout-grid">
+                        <!-- Left Block Meta Info -->
+                        <div class="glass-card profile-info-card text-center">
+                            <div class="profile-avatar-mainframe">
+                                <div id="profile-avatar-large" class="avatar-large-text">RA</div>
+                            </div>
+                            <h3 class="serif profile-name-heading" id="profile-display-fullname">Nama Pengguna</h3>
+                            <span class="profile-role-tag">Siswa / Universitas Negeri Malang</span>
+                            
+                            <div class="profile-metrics-strip mt-4">
+                                <div class="strip-item">
+                                    <span class="strip-value" id="profile-stat-xp">0</span>
+                                    <span class="strip-label">Total XP</span>
+                                </div>
+                                <div class="strip-item">
+                                    <span class="strip-value" id="profile-stat-missions">0</span>
+                                    <span class="strip-label">Misi Selesai</span>
+                                </div>
+                                <div class="strip-item">
+                                    <span class="strip-value" id="profile-stat-streak">1</span>
+                                    <span class="strip-label">Hari Aktif</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Block Core Operations -->
+                        <div class="glass-card profile-operations-card">
+                            <h4 class="serif block-title"><span class="material-symbols-outlined text-middle-icon">settings</span> Pengaturan & Utilitas Data Mandiri</h4>
+                            <p class="block-subtitle">Aplikasi ini berjalan penuh pada penyimpanan aman peramban lokal Anda. Gunakan utilitas di bawah ini untuk mencadangkan atau memulihkan data Anda.</p>
+                            
+                            <div class="operations-button-matrix mt-4">
+                                <div class="operation-row-widget">
+                                    <div class="op-meta-text">
+                                        <h5>Ekspor Progres Riwayat (.json)</h5>
+                                        <p>Unduh seluruh riwayat mood tracker, entri jurnal, dan capaian tantangan Anda menjadi berkas cadangan resmi.</p>
+                                    </div>
+                                    <button id="btn-data-export" class="btn btn-outline">
+                                        <span class="material-symbols-outlined">download</span>
+                                        <span>Unduh JSON</span>
+                                    </button>
+                                </div>
+
+                                <div class="operation-row-widget mt-3">
+                                    <div class="op-meta-text">
+                                        <h5>Impor Berkas Cadangan Progres</h5>
+                                        <p>Pulihkan capaian atau muat riwayat belajar Anda dari berkas cadangan JSON yang telah Anda unduh sebelumnya.</p>
+                                    </div>
+                                    <button id="btn-data-import-trigger" class="btn btn-outline">
+                                        <span class="material-symbols-outlined">upload</span>
+                                        <span>Unggah Berkas</span>
+                                    </button>
+                                    <input type="file" id="hidden-import-file-input" class="hidden" accept=".json">
+                                </div>
+
+                                <div class="operation-row-widget danger-zone mt-4">
+                                    <div class="op-meta-text">
+                                        <h5>Destruksi & Reset Akun Permanen</h5>
+                                        <p>Menghapus seluruh rekaman data lokal Anda dari local storage perangkat ini secara tidak dapat dikembalikan.</p>
+                                    </div>
+                                    <button id="btn-data-reset" class="btn btn-danger">
+                                        <span class="material-symbols-outlined">delete_forever</span>
+                                        <span>Reset Total</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- 5. FLOATING PERSISTENT SAVE BUTTON CONTROL -->
+    <button id="floating-sync-save-btn" class="floating-action-sync-trigger hidden" title="Sinkronisasikan Semua Perubahan Data Ke Penyimpanan Perangkat">
+        <span class="material-symbols-outlined">cloud_sync</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
